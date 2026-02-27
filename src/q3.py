@@ -13,13 +13,13 @@
 #   count_words("the cat sat on the mat") → {"the": 2, "cat": 1, "sat": 1,
 #                                             "on": 1, "mat": 1}
 
+import string
+
 
 def count_words(s: str) -> dict:
     # Implement
     if not s:
         return {}
-
-    import string
 
     words = s.lower().split()
 
