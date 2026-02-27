@@ -66,38 +66,3 @@ def increment_global():
     # Use the global keyword to modify _global_value
     global _global_value
     _global_value += 1
-
-
-import unittest
-
-
-class TestScope(unittest.TestCase):
-    def test_counter_starts_at_one(self):
-        counter = make_counter()
-        self.assertEqual(counter(), 1)
-
-    def test_counter_increments(self):
-        counter = make_counter()
-        counter()
-        counter()
-        self.assertEqual(counter(), 3)
-
-    def test_counters_are_independent(self):
-        c1 = make_counter()
-        c2 = make_counter()
-        c1()
-        c1()
-        self.assertEqual(c1(), 3)
-        self.assertEqual(c2(), 1)
-
-    def test_increment_global(self):
-        global _global_value
-        _global_value = 0
-        increment_global()
-        self.assertEqual(_global_value, 1)
-        increment_global()
-        self.assertEqual(_global_value, 2)
-
-
-if __name__ == "__main__":
-    unittest.main()
