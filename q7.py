@@ -43,10 +43,22 @@ def rate_limit(max_calls: int, window_seconds: int = 60):
     """
 
     def decorator(func):
-        # TODO: initialise a structure to track recent calls
+        # Initialise a structure to track recent calls
+        call_times = deque()
+
         def wrapper(*args, **kwargs):
-            # TODO
-            pass
+            current_time = time.time()
+
+            while call_times and call_times[0] < current_time - window_seconds:
+                call_times.popleft()
+
+            if len(call_times) >= max_calls:
+                raise RuntimeError(
+                    f"Rate limit exceeded: {max_calls} calls per {window_seconds} seconds"
+                )
+
+            call_times.append(current_time)
+            return func(*args, **kwargs)
 
         return wrapper
 

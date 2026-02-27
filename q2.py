@@ -24,10 +24,10 @@
 #   outer()
 #   print(x)
 #
-# TODO: write your predicted output here as a comment:
-#   line 1: ?
-#   line 2: ?
-#   line 3: ?
+# Write your predicted output here as a comment:
+#   line 1: local
+#   line 2: enclosed
+#   line 3: global
 #
 # ── Part B – Implement the functions below ────────────────────────────────────
 
@@ -44,8 +44,15 @@ def make_counter():
         counter()  # → 2
         counter()  # → 3
     """
-    # TODO: implement using a closure
-    pass
+    # Implement using a closure
+    count = 0
+
+    def counter():
+        nonlocal count
+        count += 1
+        return count
+
+    return counter
 
 
 _global_value = 0
@@ -56,8 +63,9 @@ def increment_global():
     Increment the module-level variable `_global_value` by 1.
     Use the `global` keyword.
     """
-    # TODO: use the global keyword to modify _global_value
-    pass
+    # Use the global keyword to modify _global_value
+    global _global_value
+    _global_value += 1
 
 
 import unittest

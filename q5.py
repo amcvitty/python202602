@@ -15,12 +15,12 @@ def total_revenue_by_product(sales):
     """
     totals = {}
     for sale in sales:
-        product = sale["products"]
+        product = sale["product"]
         revenue = sale["revenue"]
         if product in totals:
-            totals[product] = revenue
+            totals[product] += revenue
         else:
-            totals[product] = 0
+            totals[product] = revenue
     return totals
 
 

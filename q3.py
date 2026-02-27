@@ -15,8 +15,21 @@
 
 
 def count_words(s: str) -> dict:
-    # TODO: implement
-    pass
+    # Implement
+    if not s:
+        return {}
+
+    import string
+
+    words = s.lower().split()
+
+    word_count = {}
+    for word in words:
+        clean_word = word.strip(string.punctuation)
+        if clean_word:
+            word_count[clean_word] = word_count.get(clean_word, 0) + 1
+
+    return word_count
 
 
 import unittest

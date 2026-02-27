@@ -17,13 +17,16 @@
 
 
 def summarise(*args):
-    # TODO: return (sum_of_args, count_of_args)
-    pass
+    # Return (sum_of_args, count_of_args)
+    return (sum(args), len(args))
 
 
 def format_record(name, **kwargs):
-    # TODO: return a formatted string "Name: <name> | key=value | ..."
-    pass
+    # Return a formatted string "Name: <name> | key=value | ..."
+    result = f"Name: {name}"
+    for key, value in kwargs.items():
+        result += f" | {key}={value}"
+    return result
 
 
 import unittest

@@ -16,14 +16,14 @@
 
 def load_records(data: list) -> list:
     """Ingestion step – return the records as-is."""
-    # TODO: implement
-    pass
+    # Implement
+    return data
 
 
 def filter_records(records: list, min_age: int) -> list:
     """Return only records where age >= min_age."""
-    # TODO: implement
-    pass
+    # Implement
+    return [record for record in records if record["age"] >= min_age]
 
 
 def to_csv_rows(records: list) -> list:
@@ -31,14 +31,17 @@ def to_csv_rows(records: list) -> list:
     Transform each record dict into a CSV string "name,age".
     Example: {"name": "alice", "age": 30} → "alice,30"
     """
-    # TODO: implement
-    pass
+    # Implement
+    return [f"{record['name']},{record['age']}" for record in records]
 
 
 def run_pipeline(data: list, min_age: int) -> list:
     """Load, filter, then convert records to CSV rows."""
-    # TODO: call the three functions above in sequence
-    pass
+    # Call the three functions above in sequence
+    records = load_records(data)
+    filtered = filter_records(records, min_age)
+    csv_rows = to_csv_rows(filtered)
+    return csv_rows
 
 
 import unittest

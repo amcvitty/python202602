@@ -27,49 +27,53 @@
 
 class Item:
     def __init__(self, name: str, price: float, quantity: int = 1):
-        # TODO: implement
-        pass
+        # Implement
+        self.name = name
+        self.price = price
+        self.quantity = quantity
 
     def subtotal(self) -> float:
-        # TODO: implement
-        pass
+        # Implement
+        return self.price * self.quantity
 
     def __repr__(self) -> str:
-        # TODO: implement – produce e.g. "Item('apple', 0.5, 3)"
-        pass
+        # Implement – produce e.g. "Item('apple', 0.5, 3)"
+        return f"Item('{self.name}', {self.price}, {self.quantity})"
 
 
 class ShoppingCart:
     def __init__(self):
-        # TODO: implement
-        pass
+        # Implement
+        self.items = []
 
     def add(self, item: "Item") -> None:
-        # TODO: implement
-        pass
+        # Implement
+        self.items.append(item)
 
     def total(self) -> float:
-        # TODO: implement
-        pass
+        # Implement
+        return sum(item.subtotal() for item in self.items)
 
     @property
     def total_quantity(self) -> int:
-        # TODO: implement
-        pass
+        # Implement
+        return sum(item.quantity for item in self.items)
 
     def clear(self) -> None:
-        # TODO: implement
-        pass
+        # Implement
+        self.items = []
 
 
 class DiscountCart(ShoppingCart):
     def __init__(self, discount: float):
-        # TODO: implement – call super().__init__() and store the discount
-        pass
+        # Implement – call super().__init__() and store the discount
+        super().__init__()
+        self.discount = discount
 
     def total(self) -> float:
-        # TODO: implement – apply discount to parent total
-        pass
+        # Implement – apply discount to parent total
+        parent_total = super().total()
+        return parent_total * (1 - self.discount)
 
 
 import unittest
